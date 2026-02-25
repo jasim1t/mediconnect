@@ -1,16 +1,142 @@
-# mediconnect
+# 🏥 Mediconnect – Doctor Consultation & Booking Application
 
-A new Flutter project.
+Mediconnect is a Flutter-based Doctor Consultation & Appointment Booking application built using Clean Architecture and BLoC state management with Firebase backend integration.
 
-## Getting Started
+The system supports role-based access for:
 
-This project is a starting point for a Flutter application.
+- 👩‍⚕️ Patients
+- 👨‍⚕️ Doctors
+- 👨‍💼 Admin
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 🔐 Authentication
+- Firebase Email & Password Authentication
+- Role-based login (Patient / Doctor / Admin)
+- Secure Firestore user management
+- Doctor registration requires Admin approval
+
+---
+
+### 👨‍💼 Admin
+- View pending doctor registrations
+- Approve or reject doctors
+- Real-time updates using Firestore streams
+
+---
+
+### 👨‍⚕️ Doctor
+- Register with specialization
+- Toggle online/offline availability
+- Manage time slots
+- View dashboard overview
+
+---
+
+### 👩‍⚕️ Patient
+- View approved doctors
+- View available time slots
+- Book appointment
+- Slot automatically marked as booked
+
+---
+
+## 🏗 Architecture
+
+The project follows **Clean Architecture + BLoC** pattern.
+lib/
+├── core/
+│ ├── error/
+│ ├── usecases/
+│ └── constants/
+│
+├── features/
+│ ├── auth/
+│ │ ├── data/
+│ │ ├── domain/
+│ │ └── presentation/
+│ │
+│ ├── admin/
+│ ├── doctor/
+│ └── patient/
+│
+└── main.dart
+
+### Layers
+
+**Presentation**
+- UI
+- BLoC (state management)
+
+**Domain**
+- Entities
+- Usecases
+- Repository contracts
+
+**Data**
+- Models
+- Remote data sources
+- Repository implementations
+
+---
+
+## 🗄 Firestore Database Structure
+
+### 🔹 users Collection
+users/{uid}
+name
+email
+role (patient / doctor / admin)
+approved (boolean)
+specialization (doctor only)
+isOnline (boolean)
+createdAt
+
+---
+
+### 🔹 Doctor Slots (Subcollection)
+
+---
+
+### 🔹 bookings Collection
+
+---
+
+## 🔄 Booking Flow
+
+1. Patient selects approved doctor
+2. Patient views available slots (isBooked == false)
+3. Patient books slot
+4. Transaction:
+    - Slot marked as isBooked = true
+    - Booking document created
+
+---
+
+## 🔐 Firestore Security Rules (Development Version)
+
+```js
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+      allow read: if request.auth != null;
+
+      allow write: if request.auth != null
+        && request.auth.uid == userId;
+
+      match /slots/{slotId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null;
+      }
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+    }
+  }
+}
