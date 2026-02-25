@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "142150969810",
+    "project_id": "mediconnect-560a2",
+    "storage_bucket": "mediconnect-560a2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:142150969810:android:f8f2d0a26002d6168e400b",
+        "android_client_info": {
+          "package_name": "com.example.mediconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZjzAq0rDuS1OCHRV_NgOjiZExDE4p2Dc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
